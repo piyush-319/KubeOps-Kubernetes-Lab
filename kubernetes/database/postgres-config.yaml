@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: kubeops
+data:
+  POSTGRES_DB: kubeops_db
+  POSTGRES_USER: kubeops_user
