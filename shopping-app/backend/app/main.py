@@ -9,9 +9,16 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="KubeOps Shopping API",
     description="Backend API for KubeOps Shopping Application",
-    version="1.0.0",
+    version="2.0.0",
 )
 
+@app.get("/version")
+def get_version():
+    return {
+        "application": "KubeOps Shopping API",
+        "version": "2.0.0",
+        "deployment": "rolling-update-v2",
+    }
 
 @app.get("/")
 def root():
