@@ -1,0 +1,110 @@
+nameOverride: ""
+fullnameOverride: ""
+
+backend:
+  name: backend
+  replicas: 3
+  image:
+    repository: kubeops-kubernetes-lab-backend
+    tag: v2
+    pullPolicy: IfNotPresent
+  containerPort: 8000
+  service:
+    name: backend
+    port: 8000
+  secret:
+    name: backend-secret
+    key: DATABASE_URL
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  startupProbe:
+    path: /health
+    periodSeconds: 5
+    failureThreshold: 30
+  readinessProbe:
+    path: /health
+    initialDelaySeconds: 10
+    periodSeconds: 5
+  livenessProbe:
+    path: /health
+    initialDelaySeconds: 30
+    periodSeconds: 10
+
+frontend:
+  name: frontend
+  replicas: 1
+  image:
+    repository: kubeops-kubernetes-lab-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  containerPort: 80
+  service:
+    name: frontend
+    port: 80
+  readinessProbe:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 5
+  livenessProbe:
+    path: /
+    initialDelaySeconds: 15
+    periodSeconds: 10
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+postgres:
+  name: postgres
+  replicas: 1
+  image:
+    repository: postgres
+    tag: "17-alpine"
+    pullPolicy: IfNotPresent
+  containerPort: 5432
+  service:
+    name: postgres
+    port: 5432
+  configMap:
+    name: postgres-config
+  secret:
+    name: postgres-secret
+    key: POSTGRES_PASSWORD
+  initConfigMap:
+    name: postgres-init
+  persistence:
+    enabled: true
+    existingClaim: postgres-pvc
+    mountPath: /var/lib/postgresql/data
+  resources: {}
+  readinessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  livenessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 20
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+ingress:
+  enabled: true
+  name: kubeops-ingress
+  className: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+  path: /
+  pathType: Prefix
+  serviceName: frontend
+  servicePort: 80
