@@ -86,3 +86,15 @@ spec:
           annotations:
             summary: "Backend replicas unavailable"
             description: "One or more desired backend replicas are unavailable."
+
+        - alert: KubeOpsBackendHealthCheckFailed
+          expr: |
+            probe_success{
+              target="kubeops-backend-health"
+            } == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Backend HTTP health check failed"
+            description: "Blackbox Exporter cannot successfully reach the KubeOps backend /health endpoint."

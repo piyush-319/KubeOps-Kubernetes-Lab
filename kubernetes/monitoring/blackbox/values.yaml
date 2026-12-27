@@ -1,0 +1,13 @@
+serviceMonitor:
+  enabled: true
+
+  defaults:
+    labels:
+      release: monitoring
+    interval: 30s
+    scrapeTimeout: 10s
+    module: http_2xx
+
+  targets:
+    - name: kubeops-backend-health
+      url: http://backend.kubeops.svc.cluster.local:8000/health
