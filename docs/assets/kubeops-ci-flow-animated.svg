@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="440" viewBox="0 0 1500 440"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#211044"/></linearGradient><linearGradient id="g"><stop stop-color="#36d6ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="1500" height="440" rx="24" fill="url(#bg)"/><text x="60" y="65" fill="#fff" font-family="Arial" font-size="30" font-weight="bold">KUBEOPS • CONTINUOUS INTEGRATION FLOW</text><g font-family="Arial" text-anchor="middle"><g fill="#132e51" stroke="#48d7ff" stroke-width="2"><rect x="60" y="160" width="210" height="110" rx="16"/><rect x="340" y="160" width="210" height="110" rx="16"/><rect x="620" y="100" width="230" height="100" rx="16"/><rect x="620" y="230" width="230" height="100" rx="16"/><rect x="920" y="160" width="220" height="110" rx="16"/><rect x="1210" y="160" width="230" height="110" rx="16"/></g><g fill="#fff" font-size="22" font-weight="bold"><text x="165" y="205">Git Push</text><text x="445" y="205">GitHub Actions</text><text x="735" y="142">Python Checks</text><text x="735" y="272">Docker Builds</text><text x="1030" y="205">K8s YAML</text><text x="1325" y="205">CI Passed</text></g><g fill="#9fc7ed" font-size="16"><text x="165" y="235">main branch</text><text x="445" y="235">Ubuntu runner</text><text x="735" y="170">Syntax validation</text><text x="735" y="300">Backend + frontend</text><text x="1030" y="235">Manifest validation</text><text x="1325" y="235">Ready for review</text></g></g><g fill="none" stroke="url(#g)" stroke-width="4"><path id="a" d="M270 215H340"/><path id="b" d="M550 215L620 150"/><path id="c" d="M550 215L620 280"/><path id="d" d="M850 150L920 215"/><path id="e" d="M850 280L920 215"/><path id="f" d="M1140 215H1210"/></g><g fill="none" stroke="#64e8ff" stroke-width="3" stroke-dasharray="8 12"><path d="M270 215H340M550 215L620 150M550 215L620 280M850 150L920 215M850 280L920 215M1140 215H1210"><animate attributeName="stroke-dashoffset" from="0" to="-80" dur="1.8s" repeatCount="indefinite"/></path></g><g fill="#fff"><circle r="7"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#a"/></animateMotion></circle><circle r="7"><animateMotion dur="2.5s" begin=".2s" repeatCount="indefinite"><mpath href="#b"/></animateMotion></circle><circle r="7"><animateMotion dur="2.5s" begin=".6s" repeatCount="indefinite"><mpath href="#c"/></animateMotion></circle><circle r="7"><animateMotion dur="2s" begin=".8s" repeatCount="indefinite"><mpath href="#f"/></animateMotion></circle></g><text x="60" y="385" fill="#8ca9ce" font-family="Arial" font-size="17">Current workflow: Python syntax • Docker image builds • Kubernetes YAML validation (CI only; no automated CD)</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="440" viewBox="0 0 1500 440"><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#111b2d"/></linearGradient>
+<linearGradient id="flow"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1500" height="440" rx="24" fill="url(#bg)"/><text x="60" y="62" fill="#f8fafc" font-family="Arial" font-size="28" font-weight="700">KUBEOPS / CONTINUOUS INTEGRATION</text><text x="60" y="88" fill="#8fa3bd" font-family="Arial" font-size="14">Push and pull-request validation pipeline</text>
+<g fill="none" stroke="url(#flow)" stroke-width="2.5"><path id="c1" d="M270 215H340"/><path id="c2" d="M550 215L620 150"/><path id="c3" d="M550 215L620 280"/><path id="c4" d="M850 150L920 215"/><path id="c5" d="M850 280L920 215"/><path id="c6" d="M1140 215H1210"/></g>
+<g fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 10"><path d="M270 215H340M550 215L620 150M550 215L620 280M850 150L920 215M850 280L920 215M1140 215H1210"><animate attributeName="stroke-dashoffset" from="0" to="-70" dur="1.6s" repeatCount="indefinite"/></path></g>
+<g>
+ <rect x="60" y="160" width="210" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="75" y="187" width="56" height="56" rx="12" fill="#f5a623" opacity=".16" stroke="#f5a623" stroke-opacity=".55"/>
+ <text x="103" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#f5a623">GH</text>
+ <text x="144" y="213" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Git Push</text>
+ <text x="144" y="237" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">main / pull request</text>
+ </g>
+<g>
+ <rect x="340" y="160" width="210" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="355" y="187" width="56" height="56" rx="12" fill="#2088ff" opacity=".16" stroke="#2088ff" stroke-opacity=".55"/>
+ <text x="383" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#2088ff">CI</text>
+ <text x="424" y="213" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">GitHub Actions</text>
+ <text x="424" y="237" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Ubuntu runner</text>
+ </g>
+<g>
+ <rect x="620" y="100" width="230" height="100" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="635" y="126" width="48" height="48" rx="12" fill="#3776ab" opacity=".16" stroke="#3776ab" stroke-opacity=".55"/>
+ <text x="659" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#3776ab">Py</text>
+ <text x="696" y="148" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Python Checks</text>
+ <text x="696" y="172" font-family="Arial,sans-serif" font-size="13" fill="#9fb0c8">Syntax validation</text>
+ </g>
+<g>
+ <rect x="620" y="230" width="230" height="100" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="635" y="256" width="48" height="48" rx="12" fill="#2496ed" opacity=".16" stroke="#2496ed" stroke-opacity=".55"/>
+ <text x="659" y="287" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#2496ed">Docker</text>
+ <text x="696" y="278" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Docker Builds</text>
+ <text x="696" y="302" font-family="Arial,sans-serif" font-size="13" fill="#9fb0c8">Backend + frontend</text>
+ </g>
+<g>
+ <rect x="920" y="160" width="220" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="935" y="187" width="56" height="56" rx="12" fill="#326ce5" opacity=".16" stroke="#326ce5" stroke-opacity=".55"/>
+ <text x="963" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#326ce5">K8s</text>
+ <text x="1004" y="213" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">K8s YAML</text>
+ <text x="1004" y="237" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Manifest validation</text>
+ </g>
+<g>
+ <rect x="1210" y="160" width="230" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="1225" y="187" width="56" height="56" rx="12" fill="#22c55e" opacity=".16" stroke="#22c55e" stroke-opacity=".55"/>
+ <text x="1253" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#22c55e">✓</text>
+ <text x="1294" y="213" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">CI Passed</text>
+ <text x="1294" y="237" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Ready for review</text>
+ </g>
+<g fill="#e0f2fe" filter="url(#soft)"><circle r="6"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle><circle r="6"><animateMotion dur="2.4s" begin=".2s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle><circle r="6"><animateMotion dur="2.4s" begin=".5s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle><circle r="6"><animateMotion dur="2s" begin=".8s" repeatCount="indefinite"><mpath href="#c6"/></animateMotion></circle></g>
+<text x="60" y="385" fill="#8195b2" font-family="Arial" font-size="15">CI only: Python syntax • Docker image builds • Kubernetes YAML validation • no automated CD</text></svg>
