@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="420" viewBox="0 0 1500 420"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#211044"/></linearGradient><linearGradient id="g"><stop stop-color="#36d6ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="1500" height="420" rx="24" fill="url(#bg)"/><text x="60" y="62" fill="#fff" font-family="Arial" font-size="30" font-weight="bold">KUBEOPS • OBSERVABILITY &amp; ALERTING</text><g font-family="Arial" text-anchor="middle"><g fill="#132e51" stroke="#48d7ff" stroke-width="2"><rect x="70" y="150" width="230" height="110" rx="16"/><rect x="420" y="150" width="230" height="110" rx="16"/><rect x="770" y="150" width="230" height="110" rx="16"/><rect x="1120" y="150" width="300" height="110" rx="16"/></g><g fill="#fff" font-size="23" font-weight="bold"><text x="185" y="195">K3s Metrics</text><text x="535" y="195">Prometheus</text><text x="885" y="195">Alertmanager</text><text x="1270" y="195">Telegram</text></g><g fill="#9fc7ed" font-size="16"><text x="185" y="225">Nodes • Pods • Blackbox</text><text x="535" y="225">Scrape • Evaluate rules</text><text x="885" y="225">Route firing/resolved</text><text x="1270" y="225">Notifications</text></g></g><g fill="none" stroke="url(#g)" stroke-width="4"><path id="m1" d="M300 205H420"/><path id="m2" d="M650 205H770"/><path id="m3" d="M1000 205H1120"/></g><g fill="none" stroke="#64e8ff" stroke-width="3" stroke-dasharray="9 13"><path d="M300 205H420M650 205H770M1000 205H1120"><animate attributeName="stroke-dashoffset" from="0" to="-88" dur="1.8s" repeatCount="indefinite"/></path></g><g fill="#fff"><circle r="7"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle><circle r="7"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></circle><circle r="7"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle></g><text x="70" y="330" fill="#8ca9ce" font-family="Arial" font-size="17">Custom KubeOps rules → Alertmanager → tested Telegram firing &amp; resolved notifications</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="420" viewBox="0 0 1500 420"><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#111b2d"/></linearGradient>
+<linearGradient id="flow"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1500" height="420" rx="24" fill="url(#bg)"/><text x="60" y="62" fill="#f8fafc" font-family="Arial" font-size="28" font-weight="700">KUBEOPS / OBSERVABILITY &amp; ALERTING</text><text x="60" y="88" fill="#8fa3bd" font-family="Arial" font-size="14">Metrics collection, rule evaluation and notification delivery</text>
+<g fill="none" stroke="url(#flow)" stroke-width="2.5"><path id="m1" d="M300 205H420"/><path id="m2" d="M650 205H770"/><path id="m3" d="M1000 205H1120"/></g>
+<g fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 10"><path d="M300 205H420M650 205H770M1000 205H1120"><animate attributeName="stroke-dashoffset" from="0" to="-70" dur="1.6s" repeatCount="indefinite"/></path></g>
+<g>
+ <rect x="70" y="150" width="230" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="85" y="177" width="56" height="56" rx="12" fill="#326ce5" opacity=".16" stroke="#326ce5" stroke-opacity=".55"/>
+ <text x="113" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#326ce5">K8s</text>
+ <text x="154" y="203" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">K3s Metrics</text>
+ <text x="154" y="227" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Nodes • Pods • Blackbox</text>
+ </g>
+<g>
+ <rect x="420" y="150" width="230" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="435" y="177" width="56" height="56" rx="12" fill="#e6522c" opacity=".16" stroke="#e6522c" stroke-opacity=".55"/>
+ <text x="463" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#e6522c">P</text>
+ <text x="504" y="203" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Prometheus</text>
+ <text x="504" y="227" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Scrape • evaluate rules</text>
+ </g>
+<g>
+ <rect x="770" y="150" width="230" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="785" y="177" width="56" height="56" rx="12" fill="#f59e0b" opacity=".16" stroke="#f59e0b" stroke-opacity=".55"/>
+ <text x="813" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#f59e0b">AM</text>
+ <text x="854" y="203" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Alertmanager</text>
+ <text x="854" y="227" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Route firing / resolved</text>
+ </g>
+<g>
+ <rect x="1120" y="150" width="300" height="110" rx="15" fill="#151f31" stroke="#34445e" stroke-width="1.5"/>
+ <rect x="1135" y="177" width="56" height="56" rx="12" fill="#229ed9" opacity=".16" stroke="#229ed9" stroke-opacity=".55"/>
+ <text x="1163" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#229ed9">TG</text>
+ <text x="1204" y="203" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Telegram</text>
+ <text x="1204" y="227" font-family="Arial,sans-serif" font-size="15" fill="#9fb0c8">Alert notifications</text>
+ </g>
+<g fill="#e0f2fe" filter="url(#soft)"><circle r="6"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle><circle r="6"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></circle><circle r="6"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle></g>
+<text x="70" y="330" fill="#8195b2" font-family="Arial" font-size="15">Custom KubeOps rules → Alertmanager → tested Telegram firing and resolved notifications</text></svg>
