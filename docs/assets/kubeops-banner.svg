@@ -49,10 +49,29 @@
     <path d="M310 157V183M310 236V260M310 260H165V282M310 260H455V282" stroke="#58d9f5" stroke-opacity=".85"/>
     <path d="M165 309H455" stroke="#9d8bff" stroke-opacity=".75" stroke-dasharray="5 7"/>
   </g>
+  <!-- Animated traffic packets: requests enter through Ingress and fan out to workloads and monitoring. -->
+  <g pointer-events="none">
+    <circle r="5" fill="#9ff5ff" stroke="#35c9f2" stroke-width="2">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M310 157 L310 183 L310 236 L310 260 L165 260 L165 282"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="5" fill="#b8a7ff" stroke="#9278ff" stroke-width="2">
+      <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M310 157 L310 183 L310 236 L310 260 L455 260 L455 282"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#7df0d4">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M165 341 L165 350 L455 350 L455 341"/>
+      <animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
   <!-- ingress -->
   <rect x="235" y="121" width="150" height="36" rx="10" fill="#183b5d" stroke="#57d9f5"/>
   <text x="310" y="144" fill="#e7faff" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Traefik Ingress</text>
   <!-- cluster -->
+  <rect x="190" y="183" width="240" height="53" rx="12" fill="none" stroke="#65dfff" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" values="0;.55;0" dur="2.8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="1;5;1" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
   <rect x="190" y="183" width="240" height="53" rx="12" fill="#17365a" stroke="#5eafff" stroke-width="1.5"/>
   <text x="310" y="205" fill="#f2f8ff" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">Kubernetes Cluster</text>
   <text x="310" y="222" fill="#9bcaff" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12">Deployments • Services • HPA</text>
