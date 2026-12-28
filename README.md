@@ -1,5 +1,5 @@
  <p align="center">
-  <img src="docs/assets/kubeops-banner.svg" alt="KubeOps Banner" width="100%">
+  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-banner.svg" alt="KubeOps Banner" width="100%">
 </p>
 
 <h1 align="center">☸️ KubeOps — Kubernetes & DevOps Lab</h1>
@@ -59,7 +59,7 @@ This project covers practical implementation of Kubernetes workloads, networking
 </p>
 
 <p align="center">
-  <img src="docs/assets/kubeops-architecture-animated.svg" alt="Animated KubeOps AWS, K3s, application and observability architecture" width="100%">
+  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-architecture-animated.svg" alt="Animated KubeOps AWS, K3s, application and observability architecture" width="100%">
 </p>
 
 <p align="center"><sub>Animated request paths across AWS EC2, K3s, Traefik, application services, PostgreSQL and monitoring.</sub></p>
@@ -177,7 +177,7 @@ Security exercises implemented in the project:
 The project includes a monitoring stack based on `kube-prometheus-stack`.
 
 <p align="center">
-  <img src="docs/assets/kubeops-monitoring-flow-animated.svg" alt="Animated Prometheus Alertmanager and Telegram monitoring flow" width="100%">
+  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-monitoring-flow-animated.svg" alt="Animated Prometheus Alertmanager and Telegram monitoring flow" width="100%">
 </p>
 
 | Tool              | Purpose                                   |
@@ -223,7 +223,7 @@ Workflow location: `.github/workflows/ci.yml`
 The pipeline runs automatically on pushes and pull requests targeting `main`.
 
 <p align="center">
-  <img src="docs/assets/kubeops-ci-flow-animated.svg" alt="Animated GitHub Actions continuous integration workflow" width="100%">
+  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-ci-flow-animated.svg" alt="Animated GitHub Actions continuous integration workflow" width="100%">
 </p>
 
 **Current CI checks:**
