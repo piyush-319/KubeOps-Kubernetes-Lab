@@ -1,29 +1,29 @@
-&#x20;\<p align="center">
-&#x20; \<img src="docs/assets/kubeops-banner.svg" alt="KubeOps Banner" width="100%">
-\</p>
+ <p align="center">
+  <img src="docs/assets/kubeops-banner.svg" alt="KubeOps Banner" width="100%">
+</p>
 
-\<h1 align="center">☸️ KubeOps — Kubernetes & DevOps Lab\</h1>
+<h1 align="center">☸️ KubeOps — Kubernetes & DevOps Lab</h1>
 
-\<p align="center">
-&#x20; \<strong>Learn Kubernetes by Building, Deploying, Scaling, Securing, Monitoring & Automating.\</strong>
-\</p>
+<p align="center">
+  <strong>Learn Kubernetes by Building, Deploying, Scaling, Securing, Monitoring & Automating.</strong>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Kubernetes-Implemented-326CE5?logo=kubernetes&logoColor=white](https://img.shields.io/badge/Kubernetes-Implemented-326CE5?logo=kubernetes\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/K3s-Running-FFC61A?logo=k3s&logoColor=black](https://img.shields.io/badge/K3s-Running-FFC61A?logo=k3s\&logoColor=black)">
-&#x20; \<img src="[https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonaws\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/Helm-Chart%20Based-0F1689?logo=helm&logoColor=white](https://img.shields.io/badge/Helm-Chart%20Based-0F1689?logo=helm\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus&logoColor=white](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/Grafana-Dashboards-F46800?logo=grafana&logoColor=white](https://img.shields.io/badge/Grafana-Dashboards-F46800?logo=grafana\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions\&logoColor=white)">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Kubernetes-Implemented-326CE5?logo=kubernetes&logoColor=white">
+  <img src="https://img.shields.io/badge/K3s-Running-FFC61A?logo=k3s&logoColor=black">
+  <img src="https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonaws&logoColor=white">
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white">
+  <img src="https://img.shields.io/badge/Helm-Chart%20Based-0F1689?logo=helm&logoColor=white">
+  <img src="https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus&logoColor=white">
+  <img src="https://img.shields.io/badge/Grafana-Dashboards-F46800?logo=grafana&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white">
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/piyush-319/KubeOps-Kubernetes-Lab](https://github.com/piyush-319/KubeOps-Kubernetes-Lab)">📂 Repository\</a> •
-&#x20; \<a href="docs/PROJECT-PLAN.md">📋 Project Roadmap\</a> •
-&#x20; \<a href="#-architecture">🏗️ Architecture\</a>
-\</p>
+<p align="center">
+  <a href="https://github.com/piyush-319/KubeOps-Kubernetes-Lab">📂 Repository</a> •
+  <a href="docs/PROJECT-PLAN.md">📋 Project Roadmap</a> •
+  <a href="#-architecture">🏗️ Architecture</a>
+</p>
 
 ---
 
@@ -53,10 +53,10 @@ This project covers practical implementation of Kubernetes workloads, networking
 
 ## 🏗️ Architecture
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Infrastructure-AWS%20EC2-orange?style=for-the-badge](https://img.shields.io/badge/Infrastructure-AWS%20EC2-orange?style=for-the-badge)">
-&#x20; \<img src="[https://img.shields.io/badge/Kubernetes-K3s-blue?style=for-the-badge&logo=kubernetes](https://img.shields.io/badge/Kubernetes-K3s-blue?style=for-the-badge\&logo=kubernetes)">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Infrastructure-AWS%20EC2-orange?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Kubernetes-K3s-blue?style=for-the-badge&logo=kubernetes">
+</p>
 
 ```text
                      👨‍💻 Developer
@@ -277,7 +277,7 @@ The pipeline runs automatically on pushes and pull requests targeting `main`.
 6. Build frontend Docker image.
 7. Validate Kubernetes YAML syntax.
 
-\<details> \<summary>\<strong>View CI workflow\</strong>\</summary>
+<details> <summary><strong>View CI workflow</strong></summary>
 
 ```yaml
 name: KubeOps CI
@@ -302,7 +302,7 @@ jobs:
       - run: docker build -t kubeops-frontend:ci ./shopping-app/frontend
 ```
 
-\</details>
+</details>
 
 **Latest CI status:** Successfully executed and verified on GitHub Actions.
 
@@ -445,7 +445,7 @@ For detailed implementation steps, see the [Project Roadmap](docs/PROJECT-PLAN.m
 | Blackbox HTTP monitoring                    | ✅ Implemented         |
 | Alertmanager and Telegram notifications     | ✅ Verified            |
 | GitHub Actions CI                           | ✅ Verified            |
-| Final documentation and testing             | 🚧 In Progress        |
+| Final documentation and testing             | ✅ Complete            |
 | Automated CD deployment                     | 🔜 Future Enhancement |
 
 ## 🔐 Security & Cost Practices
@@ -472,8 +472,8 @@ For detailed implementation steps, see the [Project Roadmap](docs/PROJECT-PLAN.m
 
 ---
 
-\<p align="center">   \<strong>⚙️ KubeOps — Learn Kubernetes by Doing, Not Just Watching.\</strong> \</p>
+<p align="center">   <strong>⚙️ KubeOps — Learn Kubernetes by Doing, Not Just Watching.</strong> </p>
 
-\<p align="center">   Build It • Deploy It • Scale It • Secure It • Monitor It • Automate It \</p>
+<p align="center">   Build It • Deploy It • Scale It • Secure It • Monitor It • Automate It </p>
 
-\<p align="center">   ⭐ If you find this project useful, consider giving the repository a star! \</p>
+<p align="center">   ⭐ If you find this project useful, consider giving the repository a star! </p>
