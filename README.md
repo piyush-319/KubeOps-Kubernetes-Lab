@@ -58,60 +58,11 @@ This project covers practical implementation of Kubernetes workloads, networking
   <img src="https://img.shields.io/badge/Kubernetes-K3s-blue?style=for-the-badge&logo=kubernetes">
 </p>
 
-```text
-                     👨‍💻 Developer
-                           |
-                           | Git Push
-                           v
-                  🐙 GitHub Repository
-                           |
-                           v
-                   GitHub Actions CI
-                           |
-              +------------+------------+
-              |                         |
-         Python Validation         Docker Builds
-              |                         |
-              +------------+------------+
-                           |
-                           v
-                  ☁️ AWS EC2 Instance
-                           |
-                      K3s Cluster
-                           |
-                    Traefik Ingress
-                           |
-                 +---------+---------+
-                 |                   |
-                 v                   v
-          Frontend Service     Backend Service
-                 |                   |
-                 v                   v
-           Nginx Frontend       FastAPI Backend
-                                     |
-                                     v
-                              PostgreSQL Service
-                                     |
-                                     v
-                              PostgreSQL Storage
-                                PVC / PV
+<p align="center">
+  <img src="docs/assets/kubeops-architecture-animated.svg" alt="Animated KubeOps AWS, K3s, application and observability architecture" width="100%">
+</p>
 
-        ┌────────────────────────────────────────┐
-        │           Monitoring Stack             │
-        │                                        │
-        │  Prometheus ─── Grafana                │
-        │       |                                │
-        │       +── Blackbox Exporter            │
-        │       |                                │
-        │       +── Alert Rules                  │
-        │                |                       │
-        │                v                       │
-        │           Alertmanager                 │
-        │                |                       │
-        │                v                       │
-        │          Telegram Alerts               │
-        └────────────────────────────────────────┘
-```
+<p align="center"><sub>Animated request paths across AWS EC2, K3s, Traefik, application services, PostgreSQL and monitoring.</sub></p>
 
 ### Architecture Components
 
@@ -225,6 +176,10 @@ Security exercises implemented in the project:
 
 The project includes a monitoring stack based on `kube-prometheus-stack`.
 
+<p align="center">
+  <img src="docs/assets/kubeops-monitoring-flow-animated.svg" alt="Animated Prometheus Alertmanager and Telegram monitoring flow" width="100%">
+</p>
+
 | Tool              | Purpose                                   |
 | ----------------- | ----------------------------------------- |
 | Prometheus        | Metrics scraping and alert evaluation     |
@@ -266,6 +221,10 @@ Helm values provide configurable application deployment settings.
 Workflow location: `.github/workflows/ci.yml`
 
 The pipeline runs automatically on pushes and pull requests targeting `main`.
+
+<p align="center">
+  <img src="docs/assets/kubeops-ci-flow-animated.svg" alt="Animated GitHub Actions continuous integration workflow" width="100%">
+</p>
 
 **Current CI checks:**
 
@@ -350,7 +309,10 @@ KubeOps-Kubernetes-Lab/
 ├── docs/
 │   ├── PROJECT-PLAN.md
 │   └── assets/
-│       └── kubeops-banner.svg
+│       ├── kubeops-banner.svg
+│       ├── kubeops-architecture-animated.svg
+│       ├── kubeops-ci-flow-animated.svg
+│       └── kubeops-monitoring-flow-animated.svg
 │
 ├── monitoring-values.yaml
 ├── docker-compose.yml
