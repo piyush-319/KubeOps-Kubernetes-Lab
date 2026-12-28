@@ -1,0 +1,38 @@
+
+name: KubeOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -r shopping-app/backend/requirements.txt
+
+      - name: Validate Python syntax
+        run: python -m compileall -q shopping-app/backend/app
+
+      - name: Build backend Docker image
+        run: docker build -t kubeops-backend:ci ./shopping-app/backend
+
+      - name: Build frontend Docker image
+        run: docker build -t kubeops-frontend:ci ./shopping-app/frontend
+
+      - name: Validate Kubernetes manifests
+        run: |
+          python -m pip install pyyaml
+          python -c "import pathlib,yaml; files=[f for f in pathlib.Path('kubernetes').rglob('*.yaml') if f.name != 'values.yaml']+[f for f in pathlib.Path('kubernetes').rglob('*.yml') if f.name != 'values.yaml']; [list(yaml.safe_load_all(f.read_text())) for f in files]; print(f'Validated {len(files)} Kubernetes YAML files')"
