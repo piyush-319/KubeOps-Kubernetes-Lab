@@ -1,5 +1,5 @@
  <p align="center">
-  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-banner.svg" alt="KubeOps Banner" width="100%">
+  <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-banner.gif" alt="KubeOps Banner" width="100%">
 </p>
 
 <h1 align="center">☸️ KubeOps — Kubernetes & DevOps Lab</h1>
