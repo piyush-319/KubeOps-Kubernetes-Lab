@@ -439,3 +439,8 @@ For detailed implementation steps, see the [Project Roadmap](docs/PROJECT-PLAN.m
 <p align="center">   Build It • Deploy It • Scale It • Secure It • Monitor It • Automate It </p>
 
 <p align="center">   ⭐ If you find this project useful, consider giving the repository a star! </p>
+
+
+## 🏆 GitHub Trophies
+
+[![trophy](https://github-profile-trophy.vercel.app/?username=piyush-319&theme=darkhub&no-frame=true&row=1&column=7)](https://github.com/ryo-ma/github-profile-trophy)
