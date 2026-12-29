@@ -200,6 +200,22 @@ The following custom backend alerts are configured:
 
 **Notification verification:** Telegram firing and resolved notifications were both tested successfully using a temporary synthetic test alert.
 
+### Latest Lab Verification — 30 December 2026
+
+The running lab was rechecked after updating the PostgreSQL credential and restarting the backend Deployment:
+
+| Check | Result |
+| ----- | ------ |
+| Backend `/health` endpoint | `healthy` |
+| Database connectivity | `connected` |
+| Product API `/api/products` | HTTP response with all 4 sample products |
+| Prometheus scrape targets | 14 / 14 active targets UP |
+| Alertmanager health endpoint | `OK` |
+| Blackbox HTTP probe | `UP` |
+| Telegram firing and resolved delivery | Verified |
+
+These are point-in-time checks from the single-node learning environment, not an availability or production-readiness guarantee.
+
 ## ⛵ Helm Deployment
 
 A custom Helm chart is maintained at:
@@ -309,12 +325,12 @@ KubeOps-Kubernetes-Lab/
 ├── docs/
 │   ├── PROJECT-PLAN.md
 │   └── assets/
-│       ├── kubeops-banner.svg
+│       ├── kubeops-banner.svg\n│       ├── kubeops-banner.gif
 │       ├── kubeops-architecture-animated.svg
 │       ├── kubeops-ci-flow-animated.svg
 │       └── kubeops-monitoring-flow-animated.svg
 │
-├── monitoring-values.yaml
+├── scripts/\n│   └── generate_banner_gif.py\n│\n├── monitoring-values.yaml
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md
