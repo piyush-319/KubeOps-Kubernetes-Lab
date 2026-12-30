@@ -143,7 +143,33 @@ def create_order(
             detail="Unable to create order",
         )
 
-
 @app.get("/api/orders")
 def get_orders(db: Session = Depends(get_db)):
-    return db.query(Order).all()
+    orders = db.query(Order).order_by(Order.created_at.desc()).all()
+    result = []
+
+    for order in orders:
+        items = (
+            db.query(OrderItem, Product)
+            .join(Product, OrderItem.product_id == Product.id)
+            .filter(OrderItem.order_id == order.id)
+            .all()
+        )
+
+        result.append({
+            "id": order.id,
+            "customer_name": order.customer_name,
+            "total_amount": order.total_amount,
+            "status": order.status,
+            "created_at": order.created_at,
+            "items": [
+                {
+                    "product_name": product.name,
+                    "quantity": item.quantity,
+                    "unit_price": item.unit_price,
+                }
+                for item, product in items
+            ],
+        })
+
+    return result

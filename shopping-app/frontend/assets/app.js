@@ -189,3 +189,80 @@ async function loadProducts() {
 
 loadProducts();
 
+async function loadOrders() {
+    const ordersList = document.getElementById("orders-list");
+
+    ordersList.innerHTML = "<p>Loading orders...</p>";
+
+    try {
+        const response = await fetch(`${API_URL}/orders`);
+
+        if (!response.ok) {
+            throw new Error("Unable to load order history");
+        }
+
+        const orders = await response.json();
+        ordersList.innerHTML = "";
+
+        if (orders.length === 0) {
+            ordersList.innerHTML = "<p>No orders found.</p>";
+            return;
+        }
+
+        orders.forEach(order => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = `Order #${order.id}`;
+
+            const customer = document.createElement("p");
+            customer.textContent = `Customer: ${order.customer_name}`;
+
+            const date = document.createElement("p");
+            date.textContent =
+                `Date: ${new Date(order.created_at).toLocaleString()}`;
+
+            const status = document.createElement("p");
+            status.textContent = `Status: ${order.status}`;
+
+            const itemsHeading = document.createElement("h4");
+            itemsHeading.textContent = "Products:";
+
+            const itemsList = document.createElement("ul");
+
+            order.items.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent =
+                    `${item.product_name} × ${item.quantity} — ₹${Number(item.unit_price).toFixed(2)}`;
+                itemsList.appendChild(li);
+            });
+
+            const total = document.createElement("h3");
+            total.textContent =
+                `Total: ₹${Number(order.total_amount).toFixed(2)}`;
+
+            card.append(
+                heading,
+                customer,
+                date,
+                status,
+                itemsHeading,
+                itemsList,
+                total
+            );
+
+            ordersList.appendChild(card);
+        });
+
+    } catch (error) {
+        ordersList.innerHTML = "<p>Unable to load orders. Please try again.</p>";
+        console.error("Order history failed:", error);
+    }
+}
+
+document.getElementById("orders-button")
+    .addEventListener("click", () => {
+        window.location.href = "/orders.html";
+    });
+

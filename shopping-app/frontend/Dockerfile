@@ -1,9 +1,13 @@
+
 FROM nginx:alpine
 
 COPY index.html /usr/share/nginx/html/index.html
+
+COPY orders.html /usr/share/nginx/html/orders.html
 
 COPY assets/ /usr/share/nginx/html/assets/
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
+
