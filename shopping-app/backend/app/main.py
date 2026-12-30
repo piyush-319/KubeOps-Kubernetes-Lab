@@ -1,8 +1,11 @@
+from decimal import Decimal
+
 from fastapi import FastAPI, Depends, HTTPException
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
-from app.models import Product, Order
+from app.models import Product, Order, OrderItem
 
 Base.metadata.create_all(bind=engine)
 
@@ -12,6 +15,17 @@ app = FastAPI(
     version="2.0.0",
 )
 
+
+class CartItem(BaseModel):
+    product_id: int
+    quantity: int = Field(gt=0)
+
+
+class CheckoutRequest(BaseModel):
+    customer_name: str = Field(min_length=1, max_length=150)
+    items: list[CartItem] = Field(min_length=1)
+
+
 @app.get("/version")
 def get_version():
     return {
@@ -19,6 +33,7 @@ def get_version():
         "version": "2.0.0",
         "deployment": "rolling-update-v2",
     }
+
 
 @app.get("/")
 def root():
@@ -56,35 +71,77 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
     ).first()
 
     if not product:
-        raise HTTPException(
-            status_code=404,
-            detail="Product not found",
-        )
+        raise HTTPException(status_code=404, detail="Product not found")
 
     return product
 
 
 @app.post("/api/orders")
 def create_order(
-    customer_name: str,
-    total_amount: float,
+    request: CheckoutRequest,
     db: Session = Depends(get_db),
 ):
-    order = Order(
-        customer_name=customer_name,
-        total_amount=total_amount,
+    product_ids = [item.product_id for item in request.items]
+
+    if len(product_ids) != len(set(product_ids)):
+        raise HTTPException(
+            status_code=400,
+            detail="Duplicate products are not allowed",
+        )
+
+    products = db.query(Product).filter(
+        Product.id.in_(product_ids)
+    ).all()
+
+    product_map = {product.id: product for product in products}
+
+    if len(product_map) != len(product_ids):
+        raise HTTPException(
+            status_code=404,
+            detail="One or more products were not found",
+        )
+
+    total = sum(
+        (Decimal(str(product_map[item.product_id].price)) * item.quantity
+         for item in request.items),
+        Decimal("0.00"),
     )
 
-    db.add(order)
-    db.commit()
-    db.refresh(order)
+    try:
+        order = Order(
+            customer_name=request.customer_name.strip(),
+            total_amount=total,
+            status="pending",
+        )
 
-    return {
-        "message": "Order created successfully",
-        "order_id": order.id,
-        "customer_name": order.customer_name,
-        "total_amount": order.total_amount,
-    }
+        db.add(order)
+        db.flush()
+
+        for item in request.items:
+            db.add(OrderItem(
+                order_id=order.id,
+                product_id=item.product_id,
+                quantity=item.quantity,
+                unit_price=product_map[item.product_id].price,
+            ))
+
+        db.commit()
+        db.refresh(order)
+
+        return {
+            "message": "Order created successfully",
+            "order_id": order.id,
+            "customer_name": order.customer_name,
+            "total_amount": order.total_amount,
+            "status": order.status,
+        }
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to create order",
+        )
 
 
 @app.get("/api/orders")

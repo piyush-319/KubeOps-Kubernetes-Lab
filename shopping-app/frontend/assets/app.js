@@ -58,6 +58,78 @@ function renderCart() {
     const totalText = document.createElement("h3");
     totalText.textContent = `Total: ₹${total.toFixed(2)}`;
     section.appendChild(totalText);
+
+    if (cart.length > 0) {
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.id = "customer-name";
+        nameInput.placeholder = "Enter your name";
+        nameInput.maxLength = 150;
+        nameInput.required = true;
+        nameInput.style.margin = "10px";
+        nameInput.style.padding = "10px";
+
+        const checkoutButton = document.createElement("button");
+	checkoutButton.id = "checkout-button";
+        checkoutButton.textContent = "Place Order";
+        checkoutButton.addEventListener("click", checkout);
+
+        section.append(nameInput, checkoutButton);
+    }
+}
+
+async function checkout() {
+    const nameInput = document.getElementById("customer-name");
+    const customerName = nameInput.value.trim();
+
+    if (!customerName) {
+        alert("Please enter your name.");
+        nameInput.focus();
+        return;
+    }
+
+    const button = document.getElementById("checkout-button");
+    button.disabled = true;
+    button.textContent = "Processing...";
+
+    try {
+        const response = await fetch(`${API_URL}/orders`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customer_name: customerName,
+                items: cart.map(item => ({
+                    product_id: item.id,
+                    quantity: item.quantity
+                }))
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Checkout failed");
+        }
+
+        cart = [];
+        localStorage.removeItem(CART_KEY);
+        renderCart();
+
+        alert(
+            `Order placed successfully!\n` +
+            `Order ID: ${result.order_id}\n` +
+            `Total: ₹${Number(result.total_amount).toFixed(2)}\n` +
+            `Status: ${result.status}`
+        );
+
+    } catch (error) {
+        alert(error.message);
+        button.disabled = false;
+        button.textContent = "Place Order";
+        console.error("Checkout failed:", error);
+    }
 }
 
 function addToCart(product) {
