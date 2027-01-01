@@ -84,6 +84,16 @@ This project covers practical implementation of Kubernetes workloads, networking
 | Telegram            | Alert delivery                          |
 | GitHub Actions      | Continuous integration                  |
 
+## 🎬 Project Demo
+
+https://github.com/user-attachments/assets/1e633939-2b8b-4dab-8ef4-2a3ceabb5db0
+
+### Shopping Workflow
+
+- **Add to Cart:** Add products to the cart and review selected items and quantities.
+- **Checkout:** Complete the checkout flow and view the order confirmation.
+- **Order History:** View previously placed orders retrieved from the application database.
+
 ## 🛒 Shopping Application Demo
 
 The project includes a working shopping application deployed on Kubernetes.
