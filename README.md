@@ -84,6 +84,36 @@ This project covers practical implementation of Kubernetes workloads, networking
 | Telegram            | Alert delivery                          |
 | GitHub Actions      | Continuous integration                  |
 
+## 🛒 Shopping Application Demo
+
+The project includes a working shopping application deployed on Kubernetes.
+
+### Application Walkthrough
+
+<p align="center">
+  <img src="docs/images/shopping-homepage.png" alt="KubeOps shopping application homepage" width="85%">
+</p>
+
+<p align="center"><sub>Shopping application homepage</sub></p>
+
+<p align="center">
+  <img src="docs/images/shopping-cart.png" alt="Shopping cart" width="85%">
+</p>
+
+<p align="center"><sub>Shopping cart</sub></p>
+
+<p align="center">
+  <img src="docs/images/checkout-confirmation.png" alt="Checkout confirmation" width="85%">
+</p>
+
+<p align="center"><sub>Checkout confirmation</sub></p>
+
+<p align="center">
+  <img src="docs/images/order-history.png" alt="Order history" width="85%">
+</p>
+
+<p align="center"><sub>Order history</sub></p>
+
 ## 🧰 Technology Stack
 
 | Category          | Technologies                             |
@@ -142,6 +172,26 @@ This project covers practical implementation of Kubernetes workloads, networking
 | 27 | Notifications        | Telegram firing and resolved alerts                |
 | 28 | CI                   | GitHub Actions validation and Docker builds        |
 
+### Kubernetes Lab Evidence
+
+The following terminal captures provide additional evidence from the hands-on Kubernetes lab.
+
+<p align="center">
+  <img src="docs/images/kubernetes-terminal-01.png" alt="Kubernetes lab terminal output 1" width="85%">
+</p>
+
+<p align="center">
+  <img src="docs/images/kubernetes-terminal-02.png" alt="Kubernetes lab terminal output 2" width="85%">
+</p>
+
+<p align="center">
+  <img src="docs/images/kubernetes-terminal-03.png" alt="Kubernetes lab terminal output 3" width="85%">
+</p>
+
+<p align="center">
+  <img src="docs/images/kubernetes-terminal-04.png" alt="Kubernetes lab terminal output 4" width="85%">
+</p>
+
 ## 📈 Autoscaling & Resource Management
 
 The backend Deployment is configured with CPU and memory resource requests and limits.
@@ -180,6 +230,24 @@ The project includes a monitoring stack based on `kube-prometheus-stack`.
   <img src="https://raw.githubusercontent.com/piyush-319/KubeOps-Kubernetes-Lab/main/docs/assets/kubeops-monitoring-flow-animated.svg" alt="Animated Prometheus Alertmanager and Telegram monitoring flow" width="100%">
 </p>
 
+### Grafana Dashboard Evidence
+
+The following screenshots show Kubernetes resource usage and monitoring dashboards from the lab.
+
+<p align="center">
+  <img src="docs/images/grafana-cpu-dashboard.png" alt="Grafana CPU dashboard" width="48%">
+  <img src="docs/images/grafana-memory-dashboard.png" alt="Grafana memory dashboard" width="48%">
+</p>
+
+<p align="center">
+  <img src="docs/images/grafana-resource-dashboard.png" alt="Grafana resource dashboard" width="48%">
+  <img src="docs/images/grafana-monitoring-dashboard.png" alt="Grafana monitoring dashboard" width="48%">
+</p>
+
+<p align="center">
+  <img src="docs/images/grafana-dashboards.png" alt="Grafana dashboards list" width="75%">
+</p>
+
 | Tool              | Purpose                                   |
 | ----------------- | ----------------------------------------- |
 | Prometheus        | Metrics scraping and alert evaluation     |
@@ -187,6 +255,33 @@ The project includes a monitoring stack based on `kube-prometheus-stack`.
 | Alertmanager      | Alert routing and notification management |
 | Blackbox Exporter | HTTP endpoint availability checks         |
 | Telegram Bot      | Real-time alert notifications             |
+
+### Prometheus & Alertmanager Evidence
+
+<p align="center">
+  <img src="docs/images/prometheus-targets.png" alt="Prometheus scrape targets" width="85%">
+</p>
+<p align="center"><sub>Prometheus scrape targets</sub></p>
+
+<p align="center">
+  <img src="docs/images/prometheus-query.png" alt="Prometheus query interface" width="85%">
+</p>
+<p align="center"><sub>Prometheus query interface</sub></p>
+
+<p align="center">
+  <img src="docs/images/prometheus-alert-rules.png" alt="Prometheus alert rules" width="85%">
+</p>
+<p align="center"><sub>Configured Prometheus alert rules</sub></p>
+
+<p align="center">
+  <img src="docs/images/prometheus-alert-status.png" alt="Prometheus alert status" width="85%">
+</p>
+<p align="center"><sub>Prometheus alert status</sub></p>
+
+<p align="center">
+  <img src="docs/images/telegram-alert.png" alt="KubeOps Telegram alert notifications" width="85%">
+</p>
+<p align="center"><sub>Telegram alert notification delivery</sub></p>
 
 ### Application Alerts
 
@@ -231,6 +326,19 @@ The chart includes templates for:
 - Backend HPA
 
 Helm values provide configurable application deployment settings.
+
+### Helm Deployment Evidence
+
+<p align="center">
+  <img src="docs/images/helm-releases.png" alt="Deployed Helm releases across Kubernetes namespaces" width="100%">
+</p>
+<p align="center"><sub>Helm releases deployed across Kubernetes namespaces</sub></p>
+
+<p align="center">
+  <img src="docs/images/helm-chart-files.png" alt="KubeOps Helm chart files in GitHub" width="85%">
+</p>
+<p align="center"><sub>KubeOps Helm chart repository files</sub></p>
+
 
 ## ⚙️ GitHub Actions CI
 
@@ -281,6 +389,14 @@ jobs:
 
 **Latest CI status:** Successfully executed and verified on GitHub Actions.
 
+### Successful CI Run
+
+<p align="center">
+  <img src="docs/images/github-actions-ci.png" alt="Successful KubeOps GitHub Actions CI workflow run" width="100%">
+</p>
+<p align="center"><sub>Successful GitHub Actions CI workflow execution</sub></p>
+
+
 > Note: The current pipeline performs continuous integration and image build validation. Automated deployment to a container registry or Kubernetes cluster is not yet part of this workflow.
 
 ## 📁 Repository Structure
@@ -324,13 +440,39 @@ KubeOps-Kubernetes-Lab/
 │
 ├── docs/
 │   ├── PROJECT-PLAN.md
-│   └── assets/
-│       ├── kubeops-banner.svg\n│       ├── kubeops-banner.gif
-│       ├── kubeops-architecture-animated.svg
-│       ├── kubeops-ci-flow-animated.svg
-│       └── kubeops-monitoring-flow-animated.svg
-│
-├── scripts/\n│   └── generate_banner_gif.py\n│\n├── monitoring-values.yaml
+│   ├── assets/
+│   │   ├── kubeops-banner.svg
+│   │   ├── kubeops-banner.gif
+│   │   ├── kubeops-architecture-animated.svg
+│   │   ├── kubeops-ci-flow-animated.svg
+│   │   └── kubeops-monitoring-flow-animated.svg
+│   └── images/
+│       ├── telegram-alert.png
+│       ├── shopping-homepage.png
+│       ├── shopping-cart.png
+│       ├── checkout-confirmation.png
+│       ├── order-history.png
+│       ├── kubernetes-terminal-01.png
+│       ├── kubernetes-terminal-02.png
+│       ├── kubernetes-terminal-03.png
+│       ├── kubernetes-terminal-04.png
+│       ├── grafana-cpu-dashboard.png
+│       ├── grafana-memory-dashboard.png
+│       ├── grafana-resource-dashboard.png
+│       ├── grafana-dashboards.png
+│       ├── grafana-monitoring-dashboard.png
+│       ├── prometheus-targets.png
+│       ├── prometheus-query.png
+│       ├── prometheus-alert-rules.png
+│       ├── prometheus-alert-status.png
+│       ├── helm-releases.png
+│       ├── helm-chart-files.png
+│       └── github-actions-ci.png
+
+├── scripts/
+│   └── generate_banner_gif.py
+
+├── monitoring-values.yaml
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md
